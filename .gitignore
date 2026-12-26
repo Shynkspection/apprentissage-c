@@ -1,0 +1,10 @@
+# Tout ignorer
+*
+# sauf les dossiers
+!*/
+# le code source et la documentation
+!*.c
+!*.h
+!Makefile
+!*.md
+!.gitignore
