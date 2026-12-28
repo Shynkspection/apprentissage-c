@@ -32,3 +32,26 @@ Développement en reprenant depuis la base pour consolider les connaissances et 
 - char name[50]; puis fgets(name, sizeof name, stdin);
 
 **Lien master** : UE Software Security / Software Exploitation (mémoire, buffer overflow, format string)
+
+
+
+## 2026-12-28 — 02-hexdump
+
+**Fait**
+- Outil qui affiche un fichier en hexadécimal, 16 octets par ligne, avec le décalage
+- Usage : ./hexdump <fichier>, vérifié avec xxd
+
+**Appris**
+- argc / argv : arguments passés au lancement (argv[0] = programme, argv[1] = fichier)
+  → vérifier argc avant de lire argv[1] (sinon accès hors du tableau)
+- fopen(nom, "rb") : ouvre en lecture binaire, renvoie NULL si échec → toujours tester
+- fgetc(f) : lit un octet, renvoie EOF (-1) à la fin
+  → c doit être un int, pas un char (256 valeurs + EOF)
+- Boucle while : lire, tester EOF, afficher, relire dans la boucle
+  → on ne boucle pas avec un compteur : on ne connaît pas la taille du fichier
+- Modulo % : i % 16 == 0 → début / fin de ligne
+- == compare, = affecte
+- printf : %02x (2 chiffres hexa), %08x (8 chiffres), les options entre % et la lettre
+- Pas besoin de buffer avec fgetc : lecture octet par octet, quelle que soit la taille
+
+**Lien métier / master** : base des outils forensiques (lecture d'octets bruts, offsets)
